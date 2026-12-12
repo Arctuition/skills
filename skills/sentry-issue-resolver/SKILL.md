@@ -9,9 +9,9 @@ Establish the failure from live event evidence, then trace it through the releva
 
 ## Obtain evidence
 
-Resolve the organization and issue from the supplied URL, preserving the host for self-hosted installations. ArcSite's organization is `arcsite` on `https://sentry.io` (`arcsite.sentry.io` links), so a bare issue ID belongs there.
+Resolve the organization and issue from the supplied URL, preserving the host for self-hosted installations. ArcSite's organization is `arcsite` on `https://sentry.io` (`arcsite.sentry.io` links, connector region `https://us.sentry.io`), so a bare issue ID belongs there.
 
-Prefer an authenticated Sentry connector, such as the MCP server of the official Sentry plugin, for issue details, event lists and searches. Use the REST API below when no connector is available, or when the connector leaves out a field the diagnosis needs, such as one event's full breadcrumbs or frame variables.
+Prefer an authenticated Sentry connector, such as the MCP server of the official Sentry plugin, for issue details, event lists, breadcrumbs and searches. Its issue details give lifetime counts, while its issue search counts only the searched period. Its event carries the request's method and URL and the variables of the top in-app frame only. Use the REST API below when no connector is available, or when the diagnosis needs what the connector leaves out: the request body or headers, variables of other frames, or values it truncates.
 
 For REST, check prerequisites without displaying credentials:
 
