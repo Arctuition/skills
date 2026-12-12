@@ -9,7 +9,9 @@ Establish the failure from live event evidence, then trace it through the releva
 
 ## Obtain evidence
 
-Use an available authenticated Sentry connector, or the REST API below. Resolve the organization and issue from the supplied URL; preserve the host for self-hosted installations.
+Resolve the organization and issue from the supplied URL, preserving the host for self-hosted installations. ArcSite's organization is `arcsite` on `https://sentry.io` (`arcsite.sentry.io` links), so a bare issue ID belongs there.
+
+Prefer an authenticated Sentry connector, such as the MCP server of the official Sentry plugin, for issue details, event lists and searches. Use the REST API below when no connector is available, or when the connector leaves out a field the diagnosis needs, such as one event's full breadcrumbs or frame variables.
 
 For REST, check prerequisites without displaying credentials:
 
@@ -18,7 +20,7 @@ command -v curl
 test -n "$SENTRY_AUTH_TOKEN"
 ```
 
-If authentication is missing, explain how to configure it without asking the user to paste the token into chat. Do not log authorization headers.
+If the token is set only in the user's login shell configuration, load it into the variable without printing it, for example `export SENTRY_AUTH_TOKEN="$(fish -c 'printf %s $SENTRY_AUTH_TOKEN')"`. If it is not configured anywhere, explain how to configure it without asking the user to paste the token into chat. Do not log authorization headers.
 
 Set `SENTRY_BASE_URL` to the supplied installation's base URL, including the scheme and any path prefix, without a trailing slash (for hosted Sentry, `https://sentry.io`). List issue events and retrieve a relevant full event:
 
