@@ -16,6 +16,7 @@ Prerequisites depend on the workflow: authenticated `gh` for GitHub, the Atlassi
 - [pr-code-review](skills/pr-code-review/SKILL.md) — Review PR correctness, excessive defenses and abstractions, abstraction leaks, project conventions, and test value; publish verified findings as COMMENT by default, with read-only and draft exceptions.
 - [sentry-issue-resolver](skills/sentry-issue-resolver/SKILL.md) — Diagnose from event evidence and source; implement fixes when requested.
 - [signoff](skills/signoff/SKILL.md) — Commit task-owned changes, push, create/update the PR, and open it in the default browser.
+- [verify](skills/verify/SKILL.md) — Prove a change works by driving the affected ArcSite surface end to end, from backend and browser pages to Knowledge Studio, the Apps, email and post-release checks, and report the evidence.
 
 ## Authoring
 
