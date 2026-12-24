@@ -2,11 +2,11 @@
 
 ## Run this branch locally
 
-The container on port 9003 serves the main checkout. It never runs a worktree's code. In a worktree:
+The main checkout's `web` container (`WEB_HOST_PORT` in `.env`, default 8000, often 9003) never runs a worktree's code. In a worktree:
 
 ```bash
 just worktree-init
-docker compose up -d web
+docker compose up -d web   # add `worker` when verifying a Celery task
 grep WEB_HOST_PORT .env
 ```
 
@@ -29,7 +29,7 @@ ssh arc-test "docker exec -i -e MALLOC_ARENA_MAX=2 $APP sh -c 'ulimit -v 2000000
 ```
 
 - Begin the script with `import django; django.setup()`. For a read-only check, run `SET SESSION TRANSACTION READ ONLY` on the session first.
-- To call a view without its login decorators, use `inspect.unwrap(view)(request, payload)` with a `SimpleNamespace` request holding the `user`. This skips authentication and permission checks, so it cannot verify them.
+- To call a view directly, `inspect.unwrap(view)` strips every `@wraps` decorator, including `@post` and `@get` (so it skips authentication, permission checks, `call_view_func` Pydantic parsing, and `ClientError` serialization). Pass a `SimpleNamespace` request with `user`, `user_id=user.id`, and `login_session=SimpleNamespace(id=0, deleted=False, username=user.username)` for `AppRequest` views. Pydantic views take `(request, Model(...))` with an instantiated model, while legacy `v1_views.py` handlers take `(request)` alone and read `request.body` or `request.api_data`.
 - Pipe scripts to `python -`; do not leave files in the container. Errors in the script itself stay out of Sentry, but services and tasks it calls still report theirs. Try one item before a batch, and stop at the first 500.
 - Large scans on the test database can run out of sort memory on tables with big JSON columns. Sort in Python instead of `ORDER BY`.
 - Ending the SSH client does not end the process in the container. The `timeout` above does.
