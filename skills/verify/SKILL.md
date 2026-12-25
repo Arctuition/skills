@@ -1,6 +1,6 @@
 ---
 name: verify
-description: Prove an ArcSite change works by driving the affected surface end to end (backend, admin console, web, H5, Enterprise, Knowledge Studio, iOS, email, or a finished release) and reporting evidence. Use after a change for "verify this change", "验证一下", "跑一下看看", "发 test 后验一下", or "上线后复核". Not for only launching an app, writing or debugging Playwright specs (e2e-testing), Android builds of arcsite_x (arcsite-x-android-verify), or code review.
+description: Prove an ArcSite change works by driving the affected surface end to end (backend, admin console, web, H5, Enterprise, Knowledge Studio, iOS, Android, email, or a finished release) and reporting evidence. Use after a change for "verify this change", "验证一下", "跑一下看看", "发 test 后验一下", or "上线后复核". Not for only launching an app, writing or debugging Playwright specs (e2e-testing), or code review.
 ---
 
 # Verify
@@ -18,7 +18,7 @@ Pick by what the diff can break, not by which files are easiest to run. A change
 | Endpoint, service, Celery task, migration | The request or task against a stack running this code, then the stored result | [backend.md](references/backend.md) |
 | Admin console, web, H5, Enterprise, Quote Assist | The page in a browser, from the control the user clicks | [browser.md](references/browser.md) |
 | Knowledge Studio content, compiler, resolver | A real job resolved through the published or draft layers | [knowledge-studio.md](references/knowledge-studio.md) |
-| App: `arcsite_ios`, `arcsite_x` | The build on a simulator, emulator or device | [apps.md](references/apps.md) |
+| App: `arcsite_ios`, `arcsite_x` | The build on an iOS simulator, a connected Android device, or macOS | [apps.md](references/apps.md) |
 | Email content or delivery | A message sent to a mailbox you can open | [email.md](references/email.md) |
 | Already merged and released | The running version, the changed path in production, logs since the release | [release.md](references/release.md) |
 
@@ -40,7 +40,7 @@ A frontend-only change does not need a deploy: every dev server proxies to the t
 ## Local machine or cloud session
 
 - **Works in both:** repository checks, anything reachable over public HTTPS, and headless Playwright. A cloud session also needs its network policy to allow the hosts.
-- **Local machine only:** SSH to `arc-*` hosts, Jenkins (its token lives in the login shell), Graylog through the user's MCP server or signed-in browser, simulators and emulators, the shared Docker stack, and any page that relies on the user's signed-in browser.
+- **Local machine only:** SSH to `arc-*` hosts, Jenkins (its token lives in the login shell), Graylog through the user's MCP server or signed-in browser, iOS simulators and connected Android devices, the shared Docker stack, and any page that relies on the user's signed-in browser.
 
 When the needed surface is out of reach, verify the nearest one you can and report the gap. Do not describe it as verified.
 
