@@ -4,7 +4,7 @@ Local machine only. App work needs long first builds, so confirm that the change
 
 ## arcsite_x (Flutter and C++)
 
-- **Android:** use the `arcsite-x-android-verify` skill when it is installed. It owns version alignment, the emulator patches and slow-network simulation.
+- **Android:** follow [arcsite-x-android.md](arcsite-x-android.md). Its helper scripts own version alignment, the emulator patches, and slow-network simulation.
 - **Otherwise:** follow `CLAUDE.md` in arcsite_x. `ar-run.sh` builds and runs, and builds made with `-m` can be driven through the `app_agent_mcp` server.
 
 ## arcsite_ios

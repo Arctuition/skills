@@ -1,6 +1,6 @@
 ---
 name: verify
-description: Prove an ArcSite change works by driving the affected surface end to end (backend, admin console, web, H5, Enterprise, Knowledge Studio, iOS, email, or a finished release) and reporting evidence. Use after a change for "verify this change", "验证一下", "跑一下看看", "发 test 后验一下", or "上线后复核". Not for only launching an app, writing or debugging Playwright specs (e2e-testing), Android builds of arcsite_x (arcsite-x-android-verify), or code review.
+description: Prove an ArcSite change works by driving the affected surface end to end (backend, admin console, web, H5, Enterprise, Knowledge Studio, iOS, Android, email, or a finished release) and reporting evidence. Use after a change for "verify this change", "验证一下", "跑一下看看", "发 test 后验一下", or "上线后复核". Not for only launching an app, writing or debugging Playwright specs (e2e-testing), or code review.
 ---
 
 # Verify
