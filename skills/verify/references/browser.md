@@ -2,15 +2,15 @@
 
 ## Point the page at the right backend
 
-Every dev server defaults to the deployed test backend, even when a local backend is running. Read the target it prints at startup, or the first request in the network list.
+Every dev server defaults to the deployed test backend, even when a local backend is running. `Admin console` and `web` print their proxy target at startup; the others do not, and every app sends relative URLs to `localhost` in dev mode, so the browser network list never shows which backend Vite forwarded to. Confirm a local target by watching the local `web` container's `Request Start` log.
 
 | App | Start | Switch the backend |
 | --- | --- | --- |
-| Admin console | `bun run dev` in `admin-frontend/`, port 4000 | `VITE_API_TARGET` in the gitignored `admin-frontend/.env.development.local` |
-| web | `pnpm dev:web`, port 3000 | `API_PATH` in the gitignored `apps/web/.env` |
-| h5 | `pnpm dev:h5` | `API_PATH` |
-| quote-assist | `pnpm dev:quote-assist` | `QUOTE_ASSIST_API` |
-| supplier-embed | `pnpm dev:supplier-embed`, port 5187 | `SUPPLIER_EMBED_API` |
+| Admin console | `bun run dev` in `admin-frontend/`, port 4000 | `VITE_API_TARGET` in the gitignored `admin-frontend/.env.development.local` (or shell env) |
+| web | `pnpm dev:web`, port 3000 | `API_PATH` in the gitignored `apps/web/.env` (or shell env, which wins) |
+| h5 | `pnpm dev:h5` | `API_PATH` in the gitignored `apps/h5/.env` (overrides shell env when the file exists) |
+| quote-assist | `pnpm dev:quote-assist` | `QUOTE_ASSIST_API=<URL> pnpm dev:quote-assist` (shell env only; `.env` is ignored) |
+| supplier-embed | `pnpm dev:supplier-embed`, port 5187 | `SUPPLIER_EMBED_API=<URL> pnpm dev:supplier-embed` (shell env only; `.env` is ignored) |
 | Enterprise | `pnpm dev:enterprise` | the proxy in `apps/enterprise/vite.config.ts` is fixed to test; do not commit a change to it |
 
 A new worktree has none of the gitignored files, so its page talks to test while the main checkout's page talks to localhost.

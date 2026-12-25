@@ -8,6 +8,7 @@
 | Admin console | `https://admin-test.arcsite.com` | `arcsite-deploy-test-admin` |
 | H5 customer pages | `https://h5test.arcsite.com`, API on `https://testapi.arcsiteapp.com` | `arcsite-deploy-test-h5` |
 | Enterprise | `https://hq-test.arcsite.com` | `arcsite-deploy-test-enterprise` |
+| Quote Assist | `https://quote-assist-test.arcsite.com` | `arcsite-deploy-test-quote-assist` |
 | Proposal PDF and email rendering (`apps/server`) | no page of its own | `arcsite-deploy-test-node-server` |
 
 All of them run `develop`, which differs from `master` in both directions. Something that works on test may depend on another branch, and a change merged only to `master` is not on test.
