@@ -16,7 +16,8 @@ SDK_CMAKE_BIN="${SDK_CMAKE_BIN:-$SDK/cmake/3.22.1/bin}"
 for tool in "$NDK_ROOT/ndk-build" "$FLUTTER_ROOT/bin/flutter" "$SDK_CMAKE_BIN/cmake"; do
     [ -x "$tool" ] || { echo "Missing $tool"; exit 1; }
 done
-export PATH="$SDK_CMAKE_BIN:$FLUTTER_ROOT/bin:$PATH"
+# app_framework's build.sh pip-installs lib-get, which macOS's Python puts in a user directory off PATH.
+export PATH="$SDK_CMAKE_BIN:$FLUTTER_ROOT/bin:$PATH:$(/usr/bin/python3 -m site --user-base)/bin"
 
 sh ./ar-build.sh -p android -a arm64-v8a -c Debug -e debug -v "$(sed -n 's/^versionCode: *//p' version.yaml)" -m -u
 echo "APK: $ARCX_MAIN/arcsite_flutter/build/app/outputs/flutter-apk/app-debug.apk"
