@@ -37,7 +37,8 @@ jobs:
             PR NUMBER: ${{ github.event.pull_request.number }}
 
             Sort this pull request into a risk tier using the "Risk tiers"
-            section of REVIEW.md. Read the diff with `gh pr diff`. Read the
+            section of REVIEW.md. Read the diff with
+            `gh pr diff ${{ github.event.pull_request.number }}`. Read the
             surrounding code only when the diff alone does not show whether a
             change touches one of the high-risk surfaces listed there.
 
@@ -141,7 +142,10 @@ jobs:
 
             Post each finding as an inline comment with
             `mcp__github_inline_comment__create_inline_comment` and
-            `confirmed: true`, on the line it cites at HEAD. Then post one
+            `confirmed: true`, on the line it cites at HEAD. The checkout is
+            the merge with the base branch, so take line numbers from the PR
+            diff or `git show ${{ github.event.pull_request.head.sha }}:<path>`,
+            not from Read or Grep. Then post one
             summary with `gh pr comment`, or update your earlier one with
             `gh pr comment --edit-last` if this PR already has it. Lead the
             summary with the risk tier and the number of actionable findings.

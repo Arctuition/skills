@@ -29,7 +29,7 @@ diff changes any of these:
   software;
 - a credential, customer detail or other private content added to this public
   repository;
-- GitHub Actions that receive credentials.
+- GitHub Actions that receive credentials, and this list.
 
 Everything else is **standard**, including new read-only checks, reference notes,
 evaluation cases and wording that keeps the same rule. High-risk PRs get a
