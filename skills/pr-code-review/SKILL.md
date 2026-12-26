@@ -5,7 +5,11 @@ description: Review GitHub PRs for correctness, unnecessary complexity, and adhe
 
 # PR Code Review
 
-Review the change against its intended behavior, existing contracts, and project conventions. Honor a narrower user-requested scope. A request to review a specific PR authorizes publishing verified, actionable findings as a GitHub `COMMENT` review without another confirmation. Requests such as "只看不发", "先给草稿", "read-only", or "draft first" keep the findings in the conversation until the user authorizes publication.
+Review the change against its intended behavior, existing contracts, and project conventions. Honor a narrower user-requested scope.
+
+**Post findings directly.** A request to review or re-review a specific PR authorizes a GitHub `COMMENT` review. Post new, verified, actionable findings before returning the summary. Do not ask for confirmation or stop at a draft.
+
+If the user asks for a local or read-only review or a draft (e.g. "先不要发评论", "只看不发", "先给草稿", "draft first"), keep findings in the conversation across follow-ups until the user authorizes posting.
 
 ## Establish the reviewed revision
 
@@ -90,18 +94,18 @@ The first pass covers the complete requested change and relevant callers. On lat
 
 Carry any shared record across rounds. Line movement does not create a new finding. Reopen a rejected or accepted-tradeoff finding only for materially new evidence; do not repeat it merely because another reviewer phrases it differently. A newly evidenced material defect introduced by the PR remains actionable even if an earlier pass missed it.
 
-After three fix/re-review rounds without convergence, reassess whether the root cause, intended contract, or review noise is keeping the loop open, and adjust the approach. This is a strategy checkpoint, not an automatic completion, permission gate, or reason to abandon authorized work. Honor the user's explicit limits. A standalone review still ends after presenting its result; it does not start a fix loop.
+After three fix/re-review rounds without convergence, reassess whether the root cause, intended contract, or review noise is keeping the loop open, and adjust the approach. This is a strategy checkpoint, not an automatic completion, permission gate, or reason to abandon authorized work. Honor the user's explicit limits. A standalone review ends after the publication and reporting steps below. Do not start a fix loop.
 
 ## Publish and follow up
 
-For the default publishing mode, submit only new verified actionable findings after checking existing discussion. If none remain, report in the conversation without posting unless the user explicitly requests a published result.
+If no new findings remain after checking existing discussion, report in chat without posting unless the user explicitly requests a published result.
 
 1. Refresh head/base SHAs, CI, and review threads with their replies. If either SHA changed, rebuild the snapshot and inspect the relevant changes. Revalidate findings and line mappings against current code and discussion before posting.
 2. Use `COMMENT` by default, including for merge-blocking findings; state the verdict in the body. Use `APPROVE` or `REQUEST_CHANGES` only when explicitly requested. Compare the authenticated user with the PR author; if GitHub disallows a requested event, explain the limitation instead of silently substituting another event.
 3. Build a JSON payload with a file-editing tool and submit one batched review per round. Use actual file line numbers and LEFT/RIGHT sides.
 4. Confirm the posted result. If submission is ambiguous, inspect existing reviews before retrying to avoid duplicates.
 
-Return the posted review link and a concise summary in the conversation. For a requested local review or draft, return the findings without publishing; keep that mode until the user authorizes publication. Do not require a special keyword or repeat authorization already given.
+Return the posted review link and a concise summary in the conversation. If posting fails, explain what blocked it and include the unpublished findings.
 
 Resolving threads, dismissing reviews, and merging require explicit user instructions.
 
