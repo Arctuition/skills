@@ -35,3 +35,6 @@ The user's instructions take precedence over skill guidelines. Treat actionable 
 - Prefer explicit, copy-pasteable commands over clever one-liners.
 - Keep each installed skill self-contained; repository-relative links to sibling skills are not a runtime dependency.
 
+## Code review
+
+Follow [REVIEW.md](REVIEW.md) for risk tiers and review evidence.
